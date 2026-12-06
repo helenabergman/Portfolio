@@ -1,138 +1,93 @@
-const nav = document.getElementById('nav');
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+// Header border after scrolling
+const header = document.getElementById('top');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-window.addEventListener('scroll', () => {
-    nav.classList.toggle('sticky', window.scrollY > 40);
-
-    // Active section
-    let current = '';
-    sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 120) current = s.id;
-    });
-    navLinks.forEach(a => {
-        a.classList.toggle('active', a.dataset.section === current);
-    });
-
-    revealElements();
-    animateBars();
+// Mobile menu
+const menu = document.getElementById('menu');
+const menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+    menuToggle.textContent = open ? 'Close' : 'Menu';
 });
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = 'Menu';
+}));
 
-// Hamburger
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-    const open = mobileMenu.classList.contains('open');
-    hamburger.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-});
-function closeMobile() {
-    hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.classList.remove('open');
-    mobileMenu.classList.remove('open');
-    document.body.style.overflow = '';
+// Galleries
+const galleries = {
+    posters: [
+        { src: 'posteri/kafic.png',   caption: 'Zlatna Zrna, café opening' },
+        { src: 'posteri/maraton.png', caption: 'Beograd Maraton 2026' },
+        { src: 'posteri/estrada.png', caption: 'Nataša Bekvalac, Splav Poseidon' },
+        { src: 'posteri/Oil.jpg',     caption: 'Natural face oil campaign' },
+    ],
+    dogwalk: [
+        { src: 'img/dogwalk-home.jpg',     caption: 'DogWalk: home page' },
+        { src: 'img/dogwalk-profile.jpg',  caption: 'DogWalk: walker profile with ratings' },
+        { src: 'img/dogwalk-register.jpg', caption: 'DogWalk: registration for owners and walkers' },
+        { src: 'img/dogwalk-admin.jpg',    caption: 'DogWalk: admin panel for approving walkers' },
+    ],
+};
+
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCaption = document.getElementById('lbCaption');
+const lbCount = document.getElementById('lbCount');
+const lbClose = document.getElementById('lbClose');
+let current = { name: null, index: 0 };
+let lastFocus = null;
+
+function show() {
+    const list = galleries[current.name];
+    const item = list[current.index];
+    lbImg.src = item.src;
+    lbImg.alt = item.caption;
+    lbCaption.textContent = item.caption;
+    lbCount.textContent = `${current.index + 1} / ${list.length}`;
 }
-
-function revealElements() {
-    document.querySelectorAll('.reveal:not(.in), .reveal-left:not(.in)').forEach((el, i) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight - 60) {
-            setTimeout(() => el.classList.add('in'), i * 80);
-        }
-    });
-}
-revealElements();
-
-// Skill bars
-let barsAnimated = false;
-function animateBars() {
-    if (barsAnimated) return;
-    const skillsSection = document.getElementById('skills');
-    if (!skillsSection) return;
-    const rect = skillsSection.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 100) {
-        barsAnimated = true;
-        document.querySelectorAll('.skill-bar').forEach(bar => {
-            setTimeout(() => {
-                bar.style.width = bar.dataset.width + '%';
-            }, 150);
-        });
-    }
-}
-animateBars();
-
-
-// Podaci o posterima
-const posters = [
-    { src: 'posteri/kafic.png',   caption: 'Zlatna Zrna — Café Opening' },
-    { src: 'posteri/maraton.png', caption: 'Beograd Maraton 2026' },
-    { src: 'posteri/estrada.png', caption: 'Nataša Bekvalac — Splav Poseidon' },
-    { src: 'posteri/Oil.jpg',     caption: 'Natural face oil poster' },
-];
-
-let currentPoster = 0;
-
-
-function openGallery() {
-    document.getElementById('galleryOverlay').classList.add('active');
+function openGallery(name, index = 0) {
+    lastFocus = document.activeElement;
+    current = { name, index };
+    show();
+    lb.hidden = false;
     document.body.style.overflow = 'hidden';
+    lbClose.focus();
 }
-
-
 function closeGallery() {
-    document.getElementById('galleryOverlay').classList.remove('active');
+    lb.hidden = true;
     document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+}
+function step(d) {
+    const n = galleries[current.name].length;
+    current.index = (current.index + d + n) % n;
+    show();
 }
 
-
-function closeGalleryOutside(e) {
-    if (e.target === document.getElementById('galleryOverlay')) {
-        closeGallery();
-    }
-}
-
-function openLightbox(index) {
-    currentPoster = index;
-    const lb = document.getElementById('posterLightbox');
-    document.getElementById('lbImg').src = posters[index].src;
-    document.getElementById('lbCaption').textContent = posters[index].caption;
-    lb.classList.add('active');
-}
-
-function closePosterLightbox() {
-    document.getElementById('posterLightbox').classList.remove('active');
-}
-
-function nextPoster(e) {
-    e.stopPropagation();
-    currentPoster = (currentPoster + 1) % posters.length;
-    document.getElementById('lbImg').src = posters[currentPoster].src;
-    document.getElementById('lbCaption').textContent = posters[currentPoster].caption;
-}
-
-function prevPoster(e) {
-    e.stopPropagation();
-    currentPoster = (currentPoster - 1 + posters.length) % posters.length;
-    document.getElementById('lbImg').src = posters[currentPoster].src;
-    document.getElementById('lbCaption').textContent = posters[currentPoster].caption;
-}
-
-
-document.addEventListener('keydown', function(e) {
-    const lb = document.getElementById('posterLightbox');
-    const gallery = document.getElementById('galleryOverlay');
-
-    if (lb.classList.contains('active')) {
-        if (e.key === 'ArrowRight') nextPoster(e);
-        if (e.key === 'ArrowLeft') prevPoster(e);
-        if (e.key === 'Escape') closePosterLightbox();
-    } else if (gallery.classList.contains('active')) {
-        if (e.key === 'Escape') closeGallery();
+document.querySelectorAll('[data-gallery]').forEach(el => {
+    el.addEventListener('click', () => openGallery(el.dataset.gallery, Number(el.dataset.index || 0)));
+});
+lbClose.addEventListener('click', closeGallery);
+document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+document.getElementById('lbNext').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb) closeGallery(); });
+document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Tab') {               // keep focus inside the dialog
+        const f = [...lb.querySelectorAll('button')];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
 });
 
 // Footer year
-const yearEl = document.getElementById('year');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
