@@ -24,9 +24,12 @@ const mobileMenu = document.getElementById('mobileMenu');
 hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('open');
     mobileMenu.classList.toggle('open');
-    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    const open = mobileMenu.classList.contains('open');
+    hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
 });
 function closeMobile() {
+    hamburger.setAttribute('aria-expanded', 'false');
     hamburger.classList.remove('open');
     mobileMenu.classList.remove('open');
     document.body.style.overflow = '';
@@ -66,7 +69,7 @@ const posters = [
     { src: 'posteri/kafic.png',   caption: 'Zlatna Zrna — Café Opening' },
     { src: 'posteri/maraton.png', caption: 'Beograd Maraton 2026' },
     { src: 'posteri/estrada.png', caption: 'Nataša Bekvalac — Splav Poseidon' },
-    { src: 'posteri/Oil.jpg', caption: 'Nature face oil poster' },
+    { src: 'posteri/Oil.jpg',     caption: 'Natural face oil poster' },
 ];
 
 let currentPoster = 0;
@@ -129,3 +132,7 @@ document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeGallery();
     }
 });
+
+// Footer year
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
