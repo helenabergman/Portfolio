@@ -65,9 +65,10 @@
 
     <!-- Featured -->
     <article class="case">
-        <a class="case-media" href="https://github.com/karkezoki-sudo/bizkod-template" target="_blank" rel="noopener" aria-label="Lokal Kompas code on GitHub">
+        <button class="case-media case-video" type="button" data-video="Sqqojrp1vv8" aria-label="Play the Lokal Kompas demo video">
             <img src="img/lokalkompas.jpg" alt="Lokal Kompas admin dashboard showing platform revenue by source" loading="lazy" width="1164" height="772">
-        </a>
+            <span class="play"><span class="play-icon" aria-hidden="true"></span>Watch the demo</span>
+        </button>
         <div class="case-body">
             <p class="case-kicker">BizKod 2026 hackathon, team of 3. My role: backend</p>
             <h3 class="case-title">Lokal Kompas</h3>
@@ -79,7 +80,8 @@
                 <div><dt>Stack</dt><dd>Node.js, Express, React, Tailwind, Microsoft SQL Server</dd></div>
             </dl>
             <div class="links">
-                <a href="https://github.com/karkezoki-sudo/bizkod-template" target="_blank" rel="noopener" class="btn btn-solid">View code on GitHub</a>
+                <button type="button" class="btn btn-solid" data-video="Sqqojrp1vv8">Watch the demo</button>
+                <a href="https://github.com/karkezoki-sudo/bizkod-template" target="_blank" rel="noopener" class="link">Code on GitHub</a>
             </div>
         </div>
     </article>
@@ -274,6 +276,15 @@
     </figure>
     <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous image">Prev</button>
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next image">Next</button>
+</div>
+
+<!-- VIDEO -->
+<div class="lightbox video-box" id="videoBox" role="dialog" aria-modal="true" aria-label="Lokal Kompas demo video" hidden>
+    <button class="lb-close" id="videoClose" type="button" aria-label="Close video">Close</button>
+    <div class="video-frame">
+        <iframe id="videoFrame" title="Lokal Kompas demo video" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <a class="video-yt" id="videoYt" href="https://www.youtube.com/watch?v=Sqqojrp1vv8" target="_blank" rel="noopener">Open on YouTube</a>
 </div>
 
 <script src="script.js"></script>

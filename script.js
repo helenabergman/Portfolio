@@ -89,5 +89,30 @@ document.addEventListener('keydown', e => {
     }
 });
 
+// Demo video (YouTube, privacy-enhanced embed). The iframe is loaded only when opened
+// and emptied on close, so the video stops.
+const videoBox = document.getElementById('videoBox');
+const videoFrame = document.getElementById('videoFrame');
+const videoClose = document.getElementById('videoClose');
+let videoLastFocus = null;
+function openVideo(id) {
+    videoLastFocus = document.activeElement;
+    videoFrame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    videoBox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    videoClose.focus();
+}
+function closeVideo() {
+    videoFrame.src = 'about:blank';
+    videoBox.hidden = true;
+    document.body.style.overflow = '';
+    if (videoLastFocus) videoLastFocus.focus();
+}
+document.querySelectorAll('[data-video]').forEach(el =>
+    el.addEventListener('click', () => openVideo(el.dataset.video)));
+videoClose.addEventListener('click', closeVideo);
+videoBox.addEventListener('click', e => { if (e.target === videoBox) closeVideo(); });
+document.addEventListener('keydown', e => { if (!videoBox.hidden && e.key === 'Escape') closeVideo(); });
+
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
