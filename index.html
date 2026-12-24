@@ -10,19 +10,19 @@
     <meta property="og:site_name" content="Helena Bergman">
     <meta property="og:url" content="https://helenabergman.github.io/Portfolio/">
     <meta property="og:title" content="Helena Bergman | Web developer and designer">
-    <meta property="og:description" content="Responsive websites and web applications, designed and built by Helena Bergman.">
+    <meta property="og:description" content="I design and build websites and web applications. Available for freelance projects and junior opportunities.">
     <meta property="og:image" content="https://helenabergman.github.io/Portfolio/img/share.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Designed and built by Helena Bergman, next to her portrait in an arch">
+    <meta property="og:image:alt" content="I design and build websites. Helena Bergman, next to her portrait in an arch">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#F5F3F6">
     <link rel="icon" type="image/png" href="img/hb-mark.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-    <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=4">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="script.js?v=3" defer></script>
+    <script src="script.js?v=4" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -64,16 +64,15 @@
 <!-- HERO -->
 <section class="wrap hero" id="home">
     <h1>
-        <span class="ln"><span>Designed and</span></span>
-        <span class="ln"><span>built by Helena</span></span>
-        <span class="ln"><span>Bergman</span></span>
+        <span class="ln"><span>I <span class="w" data-show="design">design</span> and</span></span>
+        <span class="ln"><span><span class="w" data-show="code">build</span> <span class="w" data-show="result">websites</span></span></span>
     </h1>
 
     <div class="hero-intro">
         <div>
-            <p class="hero-role">Hi, I'm Helena, a web developer and designer.</p>
+            <p class="hero-role">Hi, I'm Helena Bergman, a web developer and designer from Serbia.</p>
             <div class="hero-text">
-                <p>I design and develop modern, responsive websites and web applications, combining thoughtful design, clean code, and attention to detail.</p>
+                <p>I make modern, responsive websites and web applications, combining thoughtful design, clean code, and attention to detail.</p>
                 <p>From business websites to full-stack applications, I turn ideas into digital experiences.</p>
             </div>
         </div>
@@ -89,7 +88,7 @@
     <div class="studio" data-view="result">
         <div class="studio-stage">
             <div class="studio-shape">
-                <img src="img/helena-1080.webp" srcset="img/helena-560.webp 560w, img/helena-1080.webp 1080w" sizes="(max-width: 860px) 460px, 440px" alt="Portrait of Helena Bergman" width="1080" height="1452" fetchpriority="high">
+                <img src="img/helena-1080.webp" srcset="img/helena-560.webp 560w, img/helena-760.webp 760w, img/helena-1080.webp 1080w" sizes="(max-width: 560px) 90vw, (max-width: 860px) 42vw, 30vw" alt="Portrait of Helena Bergman" width="1080" height="1452" fetchpriority="high">
                 <pre class="studio-code" aria-hidden="true">.portrait {
   width: <b data-w>437</b>px;
   height: <b data-h>700</b>px;
@@ -109,6 +108,7 @@
             <button type="button" value="design" aria-pressed="false">Design</button>
             <button type="button" value="code" aria-pressed="false">Code</button>
             <button type="button" value="result" aria-pressed="true">Result</button>
+            <span class="studio-tip">Drag the square</span>
         </div>
     </div>
 </section>
@@ -118,27 +118,8 @@
     <div class="wrap">
         <div class="head">
             <h2 id="work-title" class="mask"><span>Selected work</span></h2>
-            <p>A hackathon backend, a client's website, a full-stack university project, concept sites and posters.</p>
+            <p>A client's website, a hackathon backend and a full-stack university project, each with its own case study. Then concept sites and posters.</p>
         </div>
-
-        <article class="pj pj--full">
-            <a class="pj-media" href="projects/lokal-kompas/" data-case tabindex="-1" aria-hidden="true">
-                <div class="clip" data-open><img src="img/work/lokal-kompas-1160.webp" srcset="img/work/lokal-kompas-800.webp 800w, img/work/lokal-kompas-1160.webp 1160w" sizes="(max-width: 1080px) 95vw, 66vw" alt="" loading="lazy" width="1160" height="768"></div>
-            </a>
-            <div class="pj-body">
-                <h3><a href="projects/lokal-kompas/" data-case>Lokal Kompas</a></h3>
-                <p class="pj-cat">Web application, BizKod 2026 hackathon</p>
-                <p class="pj-desc">Connects tourists in Subotica and Palić with verified local guides. A short quiz finds the three best-matching guides, with a match score and the reasons why. They agree on a tour, and the tourist rates it afterwards.</p>
-                <dl class="facts">
-                    <div><dt>My role</dt><dd>Backend, in a team of three</dd></div>
-                    <div><dt>Built with</dt><dd>Node.js, Express, Microsoft SQL Server, React, Tailwind CSS</dd></div>
-                </dl>
-                <div class="actions">
-                    <a href="projects/lokal-kompas/" class="btn btn-solid" data-case data-magnet>Case study</a>
-                    <a href="https://www.youtube.com/watch?v=Sqqojrp1vv8" class="link" data-video="Sqqojrp1vv8">Watch the demo</a>
-                </div>
-            </div>
-        </article>
 
         <article class="pj pj--flip pj--phone pj--full">
             <a class="pj-media" href="projects/magicfit-gym/" data-case tabindex="-1" aria-hidden="true">
@@ -150,13 +131,32 @@
                 <p class="pj-cat">Client website</p>
                 <p class="pj-desc">A six-page website for a gym in Sombor, made to the owner's brief: the gym, the sauna, the trainers, the price list, and contact with a map.</p>
                 <dl class="facts">
-                    <div><dt>My role</dt><dd>Design and development</dd></div>
+                    <div><dt>My role</dt><dd>Design and development of all six pages</dd></div>
                     <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
                 </dl>
                 <div class="actions">
                     <a href="projects/magicfit-gym/" class="btn btn-solid" data-case data-magnet>Case study</a>
                     <a href="https://helenabergman.github.io/MagicFitGym/" class="link" target="_blank" rel="noopener">Live demo</a>
                     <a href="https://github.com/helenabergman/MagicFitGym" class="link" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="pj pj--full">
+            <a class="pj-media" href="projects/lokal-kompas/" data-case tabindex="-1" aria-hidden="true">
+                <div class="clip" data-open><img src="img/work/lokal-kompas-1160.webp" srcset="img/work/lokal-kompas-800.webp 800w, img/work/lokal-kompas-1160.webp 1160w" sizes="(max-width: 1080px) 95vw, 66vw" alt="" loading="lazy" width="1160" height="768"></div>
+            </a>
+            <div class="pj-body">
+                <h3><a href="projects/lokal-kompas/" data-case>Lokal Kompas</a></h3>
+                <p class="pj-cat">Web application, BizKod 2026 hackathon</p>
+                <p class="pj-desc">Connects tourists in Subotica and Palić with verified local guides. A short quiz finds the three best-matching guides, with a match score and the reasons why. They agree on a tour, and the tourist rates it afterwards.</p>
+                <dl class="facts">
+                    <div><dt>My role</dt><dd>Backend in a team of three: the API, guide matching, booking and 208 automated tests</dd></div>
+                    <div><dt>Built with</dt><dd>Node.js, Express, Microsoft SQL Server, React, Tailwind CSS</dd></div>
+                </dl>
+                <div class="actions">
+                    <a href="projects/lokal-kompas/" class="btn btn-solid" data-case data-magnet>Case study</a>
+                    <a href="https://www.youtube.com/watch?v=Sqqojrp1vv8" class="link" data-video="Sqqojrp1vv8">Watch the demo</a>
                 </div>
             </div>
         </article>
@@ -173,7 +173,7 @@
                 </div>
                 <div class="pj-more">
                     <dl class="facts">
-                        <div><dt>My role</dt><dd>Design and development, in a team of two</dd></div>
+                        <div><dt>My role</dt><dd>Backend in a team of two: PHP, database and server logic</dd></div>
                         <div><dt>Built with</dt><dd>PHP (OOP, PDO), MySQL, Bootstrap, JavaScript, PHPMailer</dd></div>
                     </dl>
                     <div class="actions">
@@ -184,66 +184,53 @@
             </div>
         </article>
 
-        <article class="pj pj--full">
-            <a class="pj-media" href="https://helenabergman.github.io/noir-restaurant/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <div class="clip" data-open><img src="img/work/noir-home-1360.webp" srcset="img/work/noir-home-800.webp 800w, img/work/noir-home-1360.webp 1360w" sizes="(max-width: 1080px) 95vw, 66vw" alt="" loading="lazy" width="1360" height="850"></div>
-            </a>
-            <div class="pj-body">
-                <h3><a href="https://helenabergman.github.io/noir-restaurant/" target="_blank" rel="noopener">NOIR</a></h3>
-                <p class="pj-cat">Restaurant website, concept</p>
-                <p class="pj-desc">A site for a fictional fine-dining restaurant: a 3D plate under one lamp, a menu, a gallery and table reservations, in English and Serbian, on a dark or light background.</p>
-                <dl class="facts">
-                    <div><dt>My role</dt><dd>Concept and creative direction. The code was written with AI (Claude)</dd></div>
-                    <div><dt>Built with</dt><dd>React, TypeScript, Tailwind CSS, Three.js, GSAP</dd></div>
-                </dl>
-                <div class="actions">
-                    <a href="https://helenabergman.github.io/noir-restaurant/" class="btn btn-solid" target="_blank" rel="noopener" data-magnet>Live demo</a>
-                    <a href="https://github.com/helenabergman/noir-restaurant" class="link" target="_blank" rel="noopener">GitHub</a>
-                </div>
+        <section class="concepts" aria-labelledby="concepts-title">
+            <div class="concepts-top">
+                <h3 id="concepts-title">Concept sites</h3>
+                <p>Websites for fictional businesses, each with a look of its own.</p>
             </div>
-        </article>
-
-        <div class="pair">
-            <article class="pj">
+            <div class="trio">
+            <article>
                 <a class="pj-media" href="https://helenabergman.github.io/Furniture-store/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                    <div class="clip" data-open><img src="img/work/maison-projects-1360.webp" srcset="img/work/maison-projects-800.webp 800w, img/work/maison-projects-1360.webp 1360w" sizes="(max-width: 860px) 90vw, 55vw" alt="" loading="lazy" width="1360" height="850"></div>
+                    <div class="clip" data-open><img src="img/work/maison-projects-1360.webp" srcset="img/work/maison-projects-800.webp 800w, img/work/maison-projects-1360.webp 1360w" sizes="(max-width: 860px) 90vw, 36vw" alt="" loading="lazy" width="1360" height="850"></div>
                 </a>
-                <div class="pj-body">
-                    <h3><a href="https://helenabergman.github.io/Furniture-store/" target="_blank" rel="noopener">Interior design studio</a></h3>
-                    <p class="pj-cat">Landing page, concept</p>
-                    <p class="pj-desc">Maison, an invented studio in Belgrade. One page with service categories, a project mosaic, a furniture gallery with prices and a contact section.</p>
-                    <dl class="facts">
-                        <div><dt>My role</dt><dd>Design and development</dd></div>
-                        <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
-                    </dl>
-                    <div class="actions">
-                        <a href="https://helenabergman.github.io/Furniture-store/" class="btn btn-line" target="_blank" rel="noopener" data-magnet>Live demo</a>
-                        <a href="https://github.com/helenabergman/Furniture-store" class="link" target="_blank" rel="noopener">GitHub</a>
-                    </div>
+                <h4><a href="https://helenabergman.github.io/Furniture-store/" target="_blank" rel="noopener">Interior design studio</a></h4>
+                <p>A calm landing page with service categories, a project mosaic, a furniture gallery with prices and a contact section.</p>
+                <p class="made">Design and development in HTML, CSS and JavaScript</p>
+                <div class="actions">
+                    <a href="https://helenabergman.github.io/Furniture-store/" class="link" target="_blank" rel="noopener" aria-label="Live demo of Interior design studio">Live demo</a>
+                    <a href="https://github.com/helenabergman/Furniture-store" class="link" target="_blank" rel="noopener" aria-label="Interior design studio on GitHub">GitHub</a>
                 </div>
             </article>
-            <article class="pj">
+            <article>
                 <a class="pj-media" href="https://helenabergman.github.io/restoran-sajt/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                    <div class="clip" data-open><img src="img/work/restaura-home-1370.webp" srcset="img/work/restaura-home-800.webp 800w, img/work/restaura-home-1370.webp 1370w" sizes="(max-width: 860px) 90vw, 40vw" alt="" loading="lazy" width="1370" height="850"></div>
+                    <div class="clip" data-open><img src="img/work/restaura-home-1370.webp" srcset="img/work/restaura-home-800.webp 800w, img/work/restaura-home-1370.webp 1370w" sizes="(max-width: 860px) 90vw, 36vw" alt="" loading="lazy" width="1370" height="850"></div>
                 </a>
-                <div class="pj-body">
-                    <h3><a href="https://helenabergman.github.io/restoran-sajt/" target="_blank" rel="noopener">Restaurant website</a></h3>
-                    <p class="pj-cat">Responsive website, concept</p>
-                    <p class="pj-desc">Restaura, an invented restaurant. A hero with three slides, the restaurant's story, specials, and a menu that filters by breakfast, lunch and dinner.</p>
-                    <dl class="facts">
-                        <div><dt>My role</dt><dd>Design and development</dd></div>
-                        <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
-                    </dl>
-                    <div class="actions">
-                        <a href="https://helenabergman.github.io/restoran-sajt/" class="btn btn-line" target="_blank" rel="noopener" data-magnet>Live demo</a>
-                        <a href="https://github.com/helenabergman/restoran-sajt" class="link" target="_blank" rel="noopener">GitHub</a>
-                    </div>
+                <h4><a href="https://helenabergman.github.io/restoran-sajt/" target="_blank" rel="noopener">Restaurant website</a></h4>
+                <p>A responsive site with a photo hero, daily specials and a menu that filters by breakfast, lunch and dinner.</p>
+                <p class="made">Design and development in HTML, CSS and JavaScript</p>
+                <div class="actions">
+                    <a href="https://helenabergman.github.io/restoran-sajt/" class="link" target="_blank" rel="noopener" aria-label="Live demo of Restaurant website">Live demo</a>
+                    <a href="https://github.com/helenabergman/restoran-sajt" class="link" target="_blank" rel="noopener" aria-label="Restaurant website on GitHub">GitHub</a>
                 </div>
             </article>
-        </div>
+            <article>
+                <a class="pj-media" href="https://helenabergman.github.io/noir-restaurant/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <div class="clip" data-open><img src="img/work/noir-home-1360.webp" srcset="img/work/noir-home-800.webp 800w, img/work/noir-home-1360.webp 1360w" sizes="(max-width: 860px) 90vw, 36vw" alt="" loading="lazy" width="1360" height="850"></div>
+                </a>
+                <h4><a href="https://helenabergman.github.io/noir-restaurant/" target="_blank" rel="noopener">NOIR</a></h4>
+                <p>Fine dining in the dark: a 3D plate under one lamp, table reservations, English and Serbian.</p>
+                <p class="made">Concept and creative direction. Built with React, TypeScript and Three.js</p>
+                <div class="actions">
+                    <a href="https://helenabergman.github.io/noir-restaurant/" class="link" target="_blank" rel="noopener" aria-label="Live demo of NOIR">Live demo</a>
+                    <a href="https://github.com/helenabergman/noir-restaurant" class="link" target="_blank" rel="noopener" aria-label="NOIR on GitHub">GitHub</a>
+                </div>
+            </article>
+            </div>
+        </section>
     </div>
 
-    <article class="posters">
+    <article class="posters" id="posters">
         <div class="wrap">
             <div class="posters-top">
                 <h3>Poster collection</h3>
@@ -281,13 +268,13 @@
         <div class="about-text">
             <p>On the development side I work with HTML, CSS and JavaScript on the frontend, PHP and Node.js on the backend, and MySQL or SQL Server for the data. I build for phones as carefully as for big screens.</p>
             <p>On the design side I do UI and UX in Figma, and posters in Illustrator and Canva. A web page and a poster need the same things: a clear hierarchy, good type and one message at a time.</p>
-            <p>I'm at the start of my career. What I can already show is a client's website that is online, a full-stack university project, and a hackathon backend with 208 automated tests.</p>
+            <p>I'm early in my career, and I'd rather show work than make promises: a client's website that is online, the backend of a dog-walking platform, and an API with 208 automated tests.</p>
         </div>
         <div class="offers">
             <div>
                 <h3>You need a website</h3>
                 <p>I take freelance work: business websites and landing pages, designed and built from your brief, made to work on phones and ready to publish. I can design the poster that goes with it too.</p>
-                <a href="#contact" class="link">Tell me about your project</a>
+                <a href="mailto:helenabergman9@gmail.com?subject=Website%20project&amp;body=Hi%20Helena%2C%0D%0A%0D%0AWhat%20the%20website%20is%20for%3A%0D%0AWhat%20it%20should%20include%3A%0D%0AExisting%20website%20or%20examples%20I%20like%3A%0D%0AWhen%20I%20need%20it%3A%0D%0A" class="link">Tell me about your project</a>
             </div>
             <div>
                 <h3>You are hiring</h3>
@@ -299,36 +286,36 @@
 </section>
 
 <!-- SKILLS -->
-<section class="section wrap" id="skills" aria-labelledby="skills-title">
-    <div class="head">
+<section class="section wrap skills-in" id="skills" aria-labelledby="skills-title">
+    <div class="skills-head">
         <h2 id="skills-title" class="mask"><span>Skills</span></h2>
-        <p>What I work with, and where you can see it used.</p>
+        <p>And the projects where you can see them used.</p>
     </div>
     <div class="skills">
         <div>
             <h3>Frontend</h3>
             <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>Bootstrap</li><li>responsive design</li></ul>
-            <p>MagicFit Gym and both concept sites in plain HTML, CSS and JavaScript, DogWalk with Bootstrap, Lokal Kompas with React and Tailwind.</p>
+            <p><a href="projects/magicfit-gym/">MagicFit Gym</a> in plain HTML, CSS and JavaScript. Bootstrap in the <a href="projects/dogwalk/">DogWalk</a> team project, React and Tailwind in <a href="projects/lokal-kompas/">Lokal Kompas</a>.</p>
         </div>
         <div>
             <h3>Backend</h3>
             <ul><li>PHP</li><li>Node.js</li><li>Express</li><li>REST APIs</li><li>automated testing</li></ul>
-            <p>The Lokal Kompas API in Node.js and Express, DogWalk in object-oriented PHP.</p>
+            <p>The <a href="projects/lokal-kompas/">Lokal Kompas</a> API in Node.js and Express, <a href="projects/dogwalk/">DogWalk</a> in object-oriented PHP.</p>
         </div>
         <div>
             <h3>Databases</h3>
             <ul><li>MySQL</li><li>SQL</li><li>Microsoft SQL Server</li></ul>
-            <p>MySQL for DogWalk, SQL Server for Lokal Kompas.</p>
+            <p>MySQL for <a href="projects/dogwalk/">DogWalk</a>, SQL Server for <a href="projects/lokal-kompas/">Lokal Kompas</a>.</p>
         </div>
         <div>
             <h3>Tools and languages</h3>
             <ul><li>Git</li><li>GitHub</li><li>VS Code</li><li>Android Studio</li><li>Java for Android</li><li>C and C++</li><li>Claude Code</li></ul>
-            <p>Branches and pull requests on Lokal Kompas, Java and Android Studio for Movie manager.</p>
+            <p>Branches and pull requests on <a href="projects/lokal-kompas/">Lokal Kompas</a>, Java and Android Studio for Movie manager.</p>
         </div>
         <div>
             <h3>Design</h3>
             <ul><li>Figma</li><li>Adobe Illustrator</li><li>Canva</li><li>posters and print</li></ul>
-            <p>The poster collection, and the look of the websites above.</p>
+            <p>The <a href="#posters">poster collection</a>, and the look of the websites above.</p>
         </div>
     </div>
 </section>
@@ -372,11 +359,12 @@
     <div class="wrap contact-in">
         <h2 id="contact-title"><span class="mask"><span>Have a project in mind?</span></span> <span class="mask"><span>Let's build something great together.</span></span></h2>
         <div class="contact-mail">
-            <p>A website, an internship or a junior role: write to me and I will answer within 24 hours.</p>
+            <p>Write to me and I will answer within 24 hours. Each button opens an email with the questions I would ask you first.</p>
             <a class="link mail" href="mailto:helenabergman9@gmail.com">helenabergman9@gmail.com</a>
             <div class="actions">
-                <a href="mailto:helenabergman9@gmail.com" class="btn btn-solid" data-magnet>Write an email</a>
-                <button type="button" class="btn btn-line" id="copyMail" aria-live="polite" hidden>Copy address</button>
+                <a href="mailto:helenabergman9@gmail.com?subject=Website%20project&amp;body=Hi%20Helena%2C%0D%0A%0D%0AWhat%20the%20website%20is%20for%3A%0D%0AWhat%20it%20should%20include%3A%0D%0AExisting%20website%20or%20examples%20I%20like%3A%0D%0AWhen%20I%20need%20it%3A%0D%0A" class="btn btn-solid" data-magnet>Start a project</a>
+                <a href="mailto:helenabergman9@gmail.com?subject=Job%20or%20internship&amp;body=Hi%20Helena%2C%0D%0A%0D%0ACompany%3A%0D%0ARole%3A%0D%0ALocation%20or%20remote%3A%0D%0A" class="btn btn-line" data-magnet>Offer me a role</a>
+                <button type="button" class="link" id="copyMail" aria-live="polite" hidden>Copy address</button>
             </div>
         </div>
         <dl class="contact-list">

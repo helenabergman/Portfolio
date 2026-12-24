@@ -112,6 +112,12 @@ if (studio) {
         tabs.forEach(b => b.setAttribute('aria-pressed', b.value === name));
         handle.tabIndex = name === 'design' ? 0 : -1;
     };
+    // pointing at a word in the headline shows that view
+    if (finePointer) $$('h1 [data-show]').forEach(el => el.addEventListener('pointerenter', () => {
+        if (timers.length) return;                   // let the intro finish
+        view(el.dataset.show);
+    }));
+    if (finePointer) $('.hero h1').addEventListener('pointerleave', () => { if (!timers.length) view('result'); });
     new ResizeObserver(([e]) => {
         w = Math.round(e.contentRect.width); h = Math.round(e.contentRect.height); draw();
     }).observe(stage);
@@ -146,7 +152,7 @@ if (studio) {
                 if (k < 1) frame = requestAnimationFrame(grow);
             };
             frame = requestAnimationFrame(grow);
-            timers = [setTimeout(() => view('code'), 1750), setTimeout(() => view('result'), 3100)];
+            timers = [setTimeout(() => view('code'), 1750), setTimeout(() => { view('result'); timers = []; }, 3100)];
         }, { threshold: .35 });
         start.observe(stage);
         stopIntro = () => start.disconnect();

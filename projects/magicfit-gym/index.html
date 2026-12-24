@@ -16,10 +16,10 @@
     <meta name="theme-color" content="#F5F3F6">
     <link rel="icon" type="image/png" href="../../img/hb-mark.png">
     <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
-    <link rel="preload" href="../../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../style.css?v=3">
+    <link rel="preload" href="../../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css?v=4">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="../../script.js?v=3" defer></script>
+    <script src="../../script.js?v=4" defer></script>
 </head>
 <body>
 
@@ -94,7 +94,7 @@
         <div class="cs-body">
             <p>Everything starts from one stylesheet: colours, type sizes, buttons and cards are shared by all six pages, so a change is made in one place. The yellow-green marks the things that matter: the price, the number, the button.</p>
             <p>The sauna page keeps the same layout but turns orange, so you feel the change of temperature before you read a word.</p>
-            <p>JavaScript is used for small things: the mobile menu, sections that appear as you scroll, and figures that count up when you reach them.</p>
+            <p>JavaScript is used for small things: the mobile menu, a soft fade as sections appear, and the figures on the home page that count up.</p>
         </div>
     </section>
 
@@ -107,7 +107,7 @@
         <h2>Challenges and solutions</h2>
         <div class="solve">
             <div><h3>How do you keep six pages consistent without a framework?</h3><p>One shared stylesheet and one shared script. The navigation, footer, buttons and headings use the same classes everywhere, and a page adds its own styles only for what is unique to it.</p></div>
-            <div><h3>What if the scroll animation does not start?</h3><p>Sections are hidden until they come into view. If the browser never reports that, a fallback shows them anyway after a moment, so the content cannot stay invisible.</p></div>
+            <div><h3>What if an animation does not start?</h3><p>Some elements start hidden and fade in. When the page has loaded, the script shows all of them, whether or not the browser reported that they came into view, so no content can stay invisible.</p></div>
             <div><h3>How does a price list fit on a phone?</h3><p>The four memberships sit side by side on a computer and stack into one column on a phone. The layout adapts at five screen widths, down to small phones.</p></div>
         </div>
     </section>
