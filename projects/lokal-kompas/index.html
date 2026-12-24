@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lokal Kompas, case study | Helena Bergman</title>
+    <meta name="description" content="How Helena Bergman built the backend of Lokal Kompas at the BizKod 2026 hackathon: guide matching, a booking flow and 208 automated tests.">
+    <link rel="canonical" href="https://helenabergman.github.io/Portfolio/projects/lokal-kompas/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Helena Bergman">
+    <meta property="og:url" content="https://helenabergman.github.io/Portfolio/projects/lokal-kompas/">
+    <meta property="og:title" content="Lokal Kompas, case study">
+    <meta property="og:description" content="How Helena Bergman built the backend of Lokal Kompas at the BizKod 2026 hackathon: guide matching, a booking flow and 208 automated tests.">
+    <meta property="og:image" content="https://helenabergman.github.io/Portfolio/img/lokalkompas.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#F5F3F6">
+    <link rel="icon" type="image/png" href="../../img/hb-mark.png">
+    <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+    <link rel="preload" href="../../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css?v=3">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="../../script.js?v=3" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+    <div class="wrap top-in">
+        <a href="../../" class="brand"><img src="../../img/hb-mark.png" alt="" width="96" height="96"><span>Helena Bergman</span></a>
+        <nav class="menu" id="menu" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#about">About</a>
+            <a href="../../#skills">Skills</a>
+            <a href="../../#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <a href="../../HelenaBergmanCV.pdf" class="btn btn-line" target="_blank" rel="noopener">CV</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
+    </div>
+</header>
+
+<main id="main">
+
+<article>
+    <header class="wrap cs-head">
+        <a href="../../#work" class="link">All projects</a>
+        <h1><span class="ln"><span>Lokal Kompas</span></span></h1>
+        <p class="cs-lead">A web application that connects tourists in Subotica and Palić with verified local guides. I built the backend in one day, as part of a team of three at the BizKod 2026 hackathon.</p>
+        <div class="actions">
+            <a href="https://www.youtube.com/watch?v=Sqqojrp1vv8" class="btn btn-solid" data-video="Sqqojrp1vv8" data-magnet>Watch the demo</a>
+            <span>The code is in a private team repository</span>
+        </div>
+    </header>
+
+    <div class="cs-shot">
+        <div class="frame hero-shot" style="position: relative"><img src="../../img/work/lokal-kompas-1160.webp" srcset="../../img/work/lokal-kompas-800.webp 800w, ../../img/work/lokal-kompas-1160.webp 1160w" sizes="90vw" alt="Lokal Kompas admin dashboard with platform revenue by source, completed tours and users" width="1160" height="768" fetchpriority="high"><a class="play" href="https://www.youtube.com/watch?v=Sqqojrp1vv8" data-video="Sqqojrp1vv8">Watch the demo</a></div>
+        <dl class="cs-facts">
+            <div><dt>My role</dt><dd>Backend developer</dd></div>
+            <div><dt>Team</dt><dd>Sombor.exe, three people</dd></div>
+            <div><dt>When</dt><dd>December 2026, BizKod hackathon</dd></div>
+            <div><dt>Built with</dt><dd>Node.js, Express, Microsoft SQL Server, React, Tailwind CSS</dd></div>
+        </dl>
+    </div>
+
+    <section class="wrap cs">
+        <h2>The idea</h2>
+        <div class="cs-body">
+            <p>A tourist who arrives in Subotica for a day wants to see the city with somebody who knows it. Local guides exist, but it is hard to tell which one speaks your language, fits your budget and cares about the same things.</p>
+            <p>Lokal Kompas asks five questions: interests, pace, language, budget and group size. It answers with <strong>three guides</strong>, each with a match percentage and the reasons behind it. The tourist picks one and proposes a date.</p>
+        </div>
+    </section>
+
+    <section class="wrap cs">
+        <h2>What I built</h2>
+        <div class="cs-body">
+            <ul>
+                <li><strong>The REST API</strong> in Node.js and Express that the React frontend talks to</li>
+                <li><strong>The recommendation algorithm</strong> that filters guides, scores them and explains the score</li>
+                <li><strong>The booking flow</strong>, from the first request to the rating after the tour</li>
+                <li><strong>Messages and ratings</strong> between tourist and guide</li>
+                <li><strong>Commission and admin statistics</strong>, which feed the dashboard above</li>
+                <li><strong>Roles and access</strong> for tourists, guides, city administrators and the platform administrator</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="wrap cs">
+        <h2>One tour, start to finish</h2>
+        <div class="cs-body">
+            <p>Every request moves through a fixed set of states, and the API refuses any step that is out of order.</p>
+        </div>
+        <ol class="flow" style="--n: 6">
+            <li><h3>Quiz</h3><p>Five questions lead to three guides with a match score.</p></li>
+            <li><h3>Request</h3><p>The tourist proposes a date to one guide.</p></li>
+            <li><h3>Messages</h3><p>They agree on the details inside the app.</p></li>
+            <li class="key"><h3>Accepted</h3><p>Only now do both sides see contact details and the meeting place.</p></li>
+            <li><h3>Completed</h3><p>The guide leads the tour.</p></li>
+            <li class="key"><h3>Rating</h3><p>The tourist can rate it once, and only after a completed tour.</p></li>
+        </ol>
+    </section>
+
+    <section class="wrap cs">
+        <h2>Design and development</h2>
+        <div class="cs-body">
+            <p>With one day to build it, the team split the work and I took the backend. The server decides what a user may do next and sends the list of allowed actions, so the interface only has to show them.</p>
+            <p>We worked in feature branches with pull requests. Development was AI-assisted with Claude Code, and every plan was reviewed before it became code. The <strong>208 automated tests</strong> check the rules of the app: matching, bookings, access and commission.</p>
+        </div>
+    </section>
+
+    <section class="wrap cs">
+        <h2>Challenges and solutions</h2>
+        <div class="solve">
+            <div><h3>How do you explain a match, and not only show a number?</h3><p>The algorithm is a pure function. It first removes guides who share no interest or language with the tourist, then scores the rest on interests, language, budget, pace and rating. Each part of the score also produces a reason, so the result can say why a guide fits.</p></div>
+            <div><h3>How do you stop fake ratings and early contact?</h3><p>The state of the request decides. Contact details open after the guide accepts, and a rating is possible once, after the tour is completed. Steps that are out of order are refused by the server.</p></div>
+            <div><h3>What if somebody tampers with the frontend?</h3><p>The server never trusts the role that the browser sends. It checks the role on every request, stores salted password hashes and hashed session tokens, limits repeated failed logins and uses parameterized SQL.</p></div>
+            <div><h3>How do you ship a payment model in a day?</h3><p>Payments are simulated. The commission is calculated and shown in the statistics, but no money moves in this version.</p></div>
+            <div><h3>Do messages need WebSockets?</h3><p>Not for a one-day build. The app asks for new messages every few seconds, which was simple to build and enough for two people arranging a tour.</p></div>
+        </div>
+    </section>
+
+</article>
+
+<a class="next" href="../magicfit-gym/">
+    <div class="wrap"><span>Next project</span><b>MagicFit Gym</b></div>
+</a>
+
+<section class="contact contact--slim" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-in">
+        <h2 id="contact-title">Have a project in mind? Let's build something great together.</h2>
+        <div class="contact-mail">
+            <p>I'm available for freelance projects and junior opportunities, and I answer within 24 hours.</p>
+            <a class="link mail" href="mailto:helenabergman9@gmail.com">helenabergman9@gmail.com</a>
+        </div>
+        <dl class="contact-list">
+            <div><dt>GitHub</dt><dd><a class="link" href="https://github.com/helenabergman" target="_blank" rel="me noopener">helenabergman</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a class="link" href="https://www.linkedin.com/in/helena-bergman-769a2a397/" target="_blank" rel="me noopener">Helena Bergman</a></dd></div>
+            <div><dt>Location</dt><dd>Sombor / Subotica, Serbia</dd></div>
+        </dl>
+    </div>
+</section>
+
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <img src="../../img/hb-logo.webp" alt="HB, Helena Bergman, web designer" width="560" height="560" loading="lazy">
+        <p>© <span id="year">2026</span> Helena Bergman</p>
+        <a href="../../" class="link">Home</a>
+    </div>
+</footer>
+
+</body>
+</html>
