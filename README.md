@@ -20,5 +20,5 @@ Run `python -m http.server` in this folder and open http://localhost:8000
 
 GitHub Pages serves the `main` branch from the root folder (Settings, Pages).
 Every push to `main` goes live in a minute or two. After changing `style.css`
-or `script.js`, raise the number in `?v=4` in the HTML files, so visitors get
+or `script.js`, raise the number in `?v=5` in the HTML files, so visitors get
 the new version straight away.
